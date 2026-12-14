@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  A native PC recompilation project bringing the Xenoblade Chronicles series to Windows.
+  A native PC recompilation project for the Xenoblade Chronicles series, targeting Windows and Linux.
 </p>
 
 <p align="center">
   <img alt="Status: in development" src="https://img.shields.io/badge/status-in%20development-orange?style=flat-square">
-  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-0078d4?style=flat-square">
+  <img alt="First public release targets: Windows and Linux x86-64" src="https://img.shields.io/badge/release%20targets-Windows%20%2B%20Linux%20x86--64-0078d4?style=flat-square">
   <img alt="Release: none yet" src="https://img.shields.io/badge/release-none%20yet-lightgrey?style=flat-square">
   <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square">
   <a href="https://discord.gg/kSXPe7VFhF"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865f2?style=flat-square&logo=discord&logoColor=white"></a>
@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#project-status">Status</a> ·
+  <a href="#what-native-means-for-this-project">Native PC goals</a> ·
   <a href="#development-progress">Progress</a> ·
   <a href="#development-screenshots--comparisons">Screenshots</a> ·
   <a href="#development-roadmap">Roadmap</a> ·
@@ -25,13 +26,21 @@
 
 ## Project Status
 
-**Active development · Windows first · No public release yet**
+**Active development · Windows alpha planned · First public release targets Windows and Linux x86-64**
 
-**Xenoblade Chronicles Recompiled** brings the Xenoblade Chronicles games to Windows as native programs, beginning with **Xenoblade Chronicles: Definitive Edition**.
+Development begins with the original Nintendo Switch version of **Xenoblade Chronicles: Definitive Edition**. The project uses static ARM64 recompilation, a native runtime, and Vulkan rendering to bring the game to PC without requiring an emulator during gameplay once the port is complete.
 
-It uses static ARM64 recompilation to turn the game's original executable code into native PC code, together with a dedicated runtime, a Vulkan graphics implementation and supporting tools. The goal is a fully native Windows experience that needs no emulator or compatibility layer during gameplay.
+Windows is the primary development platform, and native Linux x86-64 support is in development. Linux ARM64 and Android are planned for later.
 
-Development is ongoing, with real progress on the recompilation pipeline, the native runtime, Vulkan rendering and game compatibility. The game is not yet ready for general play, and **there is currently no public build, installer or announced release date.** Development happens in a private repository; the source will be published here once the first game is ready for public testing.
+**Nintendo Switch 2 Editions (NX2) are on the roadmap.** We plan to support the original Switch releases and every official Switch 2 Edition for the Xenoblade games we target. We also want to support as many game update versions as practical, with tested versions listed as they’re verified.
+
+There is no public build, installer, or announced release date.
+
+## What “native” means for this project
+
+Recompiling the game's ARM64 code is only one part of a native PC port. The game also depends on Switch services for graphics, audio, input, files, threading, and other system functions. This project is replacing those dependencies with native PC implementations. Some transitional components are still used during development. The goal for the finished port is to run without an emulator or high-level emulation (HLE) of Switch services during gameplay.
+
+The goal is a game that feels like it was built for PC from the start. That includes higher rendering resolutions and frame rates, optional upscaling, and PC controls in the game's own settings menu. We're working to separate game logic and timing from rendering and display so players can choose their resolution and run at higher frame rates without changing how the game plays. Those are development goals, not features available today.
 
 ## Development Progress
 
@@ -49,6 +58,8 @@ Development is ongoing, with real progress on the recompilation pipeline, the na
 <sub>Estimates by area, last updated 2026-12-01. Hand-reviewed estimates per part of the project; bars marked measured come from the code.</sub>
 <!-- progress:end -->
 
+The overall estimate tracks the first game, not the whole series or a release date. Estimates can change as testing uncovers more work.
+
 Xenoblade Chronicles: Definitive Edition has reached the following milestones.
 
 ### What's Been Accomplished
@@ -61,21 +72,24 @@ Xenoblade Chronicles: Definitive Edition has reached the following milestones.
 - **Menu navigation:** Scripted controller input navigates the menus.
 - **Save loading:** The game detects and loads an existing save.
 - **In-game rendering:** The native build reaches Colony 9 and renders the scene, including terrain, character models and HUD.
-- **Faster runtime:** Guest threads now run in parallel, the graphics command-recording path is roughly twice as fast, and an opt-in asynchronous submit path overlaps game code with graphics recording. In a stationary Colony 9 scene the native build now runs at roughly 20-25 frames per second, up from under 10 earlier in development.
+- **Faster runtime:** Guest threads now run in parallel, the graphics command-recording path is roughly twice as fast, and an opt-in asynchronous submit path overlaps game code with graphics recording. In an earlier stationary Colony 9 test, the native build ran at roughly 20–25 FPS, up from under 10 in earlier development. This is a historical comparison, not a performance target or benchmark for the whole game.
 - **GPU stream-out:** Transform feedback (the GPU stage that generates data such as foliage instances) now runs by default, which fixed the wrong world colours seen without it.
+
+- **In-game settings:** The Windows development build includes an F1 settings menu for display options, an FPS overlay, and input bindings.
+- **Cutscene playback:** Internal Windows builds can play cutscene video through the native runtime. This does not imply full movie or audio compatibility.
+- **Local installation:** The Windows launcher backend has prepared, verified, and launched an internal installation from user-provided game files, with saves kept separate from managed game files.
 
 ### Current Development Focus
 
-Much work remains before the game is ready for public testing. Current priorities:
-
-- Fixing the remaining graphics and shader issues. I am tracking brief black frames.
-- Reaching a stable 30 frames per second (the game's original target), then checking combat, cutscenes and fast movement, which have not been measured yet. Frame pacing still needs work.
-- Completing native implementations of remaining system services.
-- Refining input, audio, memory management, and save compatibility.
-- Testing additional gameplay scenarios and areas.
-- Continuing the move away from the modified Suyu compatibility runtime.
+- Finish the native Vulkan renderer and improve shader compatibility and visual accuracy.
+- Improve frame pacing toward a stable 30 FPS across gameplay and cutscenes.
+- Continue replacing transitional runtime components with native implementations.
+- Validate controls, audio, saves, and progression across more areas.
+- Bring native Linux runtime and launcher support up to release readiness alongside Windows.
 
 ## Development Screenshots & Comparisons
+
+> Historical development captures showing earlier rendering milestones. They do not represent final visuals or performance.
 
 These screenshots are real output from internal development builds: side-by-side comparisons of the native renderer against Suyu, and title-screen rendering progress.
 
@@ -101,90 +115,48 @@ Three iterations of the title screen, including fixes for visual artifacts and a
   </tr>
 </table>
 
-> **These screenshots are outdated.** They were taken from early builds, when rendering was still broken (missing character models, incomplete title screens), and they no longer reflect the current state of development. The project has progressed well beyond what is shown here; newer captures will replace them.
->
-> **Note:** All screenshots come from internal development builds and do not represent the final appearance or performance of the project.
-
 ## Development Roadmap
 
-The following roadmap outlines the project's current priorities and long-term development plans.
+These phases overlap. They describe what needs to be ready, not a release calendar.
 
-### Phase 1: Native Windows Development
+### Phase 1: Native runtime and renderer
 
-**Status: In Progress**
+**In development.** Complete the core runtime and native Vulkan renderer for the original Nintendo Switch version of **Xenoblade Chronicles: Definitive Edition**. Improve graphics accuracy, shader compatibility, audio, input, and system services.
 
-Continue development of the native Windows implementation, including:
+### Phase 2: Gameplay and platform readiness
 
-- Static recompilation and executable integration.
-- Native operating system and game service replacements.
-- Vulkan graphics compatibility and shader translation.
-- Rendering accuracy and stability.
-- Memory, threading, audio, and input systems.
+**In development.** Improve performance and frame pacing, test more areas and gameplay scenarios, and validate saves and progression. Windows is the primary development platform. Native Linux x86-64 support is being developed in parallel for the first public release.
 
-### Phase 2: Gameplay Compatibility and Optimization
+### Phase 3: Launcher and installation
 
-**Status: Planned / Partially Underway**
+**In development.** The launcher is designed to prepare, recompile, and install the game locally using files you provide. Validate installation, updates, and launching on Windows and Linux before public release. No game files are bundled.
 
-- Expand testing beyond the current title screen and Colony 9 scenarios.
-- Resolve rendering and gameplay compatibility issues.
-- Improve runtime performance and resource management.
-- Validate save loading and progression.
-- Improve stability across different game systems and areas.
+### Phase 4: Testing and first public release
 
-### Phase 3: Launcher and Installation System
+**Planned.** The first limited alpha is planned for Windows once the native renderer is ready for broader testing. The first general public release of **Xenoblade Chronicles: Definitive Edition** is planned for **Windows and native Linux x86-64**. The project’s source code will remain private throughout both alpha and beta. No testing or release dates have been announced.
 
-**Status: Planned, Early Development Work Completed**
+### Phase 5: Additional games and editions
 
-Develop a launcher capable of preparing a native game installation using files supplied by the user.
+**Planned.** After the initial Definitive Edition port, the project plans to support **Xenoblade Chronicles 2**, **Xenoblade Chronicles 3**, and **Xenoblade Chronicles X: Definitive Edition**. The standalone release of **Xenoblade Chronicles 2: Torna ~ The Golden Country** remains under consideration.
 
-Planned functionality includes:
+**Nintendo Switch 2 Edition (NX2) support is planned for every Xenoblade game the project targets that has an official Nintendo Switch 2 Edition.** This includes Definitive Edition, 2, 3, and X: Definitive Edition.
 
-- User-selected game files and installation directories.
-- Local game extraction and preparation.
-- Automated recompilation and shader processing.
-- Support for compatible game updates and downloadable content.
-- Installation management and launching the native executable.
+For each game, the original Nintendo Switch edition (NX1) leads. Once its native runtime and renderer are ready, NX2 development can continue in parallel with NX1 testing and improvements. Both editions share that foundation, with additional renderer work where NX2 needs it.
 
-Launcher development is currently a lower priority than completing the native runtime and improving gameplay compatibility.
+For **Xenoblade Chronicles: Definitive Edition**, NX2 work is on hold while we close the remaining gaps in the NX1 renderer. Once that foundation is ready, NX2 work can resume alongside ongoing NX1 development. NX2 isn’t supported yet, and the two editions do not have to release together.
 
-### Phase 4: Public Source Code and Testing
+### Future platforms: Linux ARM64 and Android
 
-**Status: Planned**
+**Planned for later.** Native Linux ARM64 (AArch64) and Android are separate targets from the first desktop release. Neither is part of the initial release plan, and there is no announced release date for either target.
 
-Once the initial game is sufficiently developed for public testing:
+## More Xeno Projects
 
-- Publish the project's source code.
-- Provide build and installation documentation.
-- Make test builds available when they are ready.
-- Establish public issue reporting and contribution guidelines.
-- Continue development based on testing and feedback.
+Xenoblade Chronicles: Definitive Edition is the current focus. Two separate native PC port projects are planned for later:
 
-**No release date has been announced.**
+- [Xenogears Recompiled](https://github.com/Glitxhhh/XenogearsRecompiled): A planned native PC port of Xenogears.
+- [Xenosaga Recompiled](https://github.com/Glitxhhh/XenosagaRecompiled): Planned native PC ports of the Xenosaga trilogy.
 
-### Phase 5: Additional Xenoblade Chronicles Games
-
-**Status: Future Development**
-
-The current priority is completing Xenoblade Chronicles: Definitive Edition.
-
-Once development of the first game has progressed sufficiently, the project plans to expand to additional titles:
-
-- **Xenoblade Chronicles 2**
-- **Xenoblade Chronicles 3**
-- **Xenoblade Chronicles X: Definitive Edition**
-- **Xenoblade Chronicles 2: Torna – The Golden Country** (potential standalone support)
-
-These are future development targets and are not currently supported.
-
-### Phase 6: Linux Support
-
-**Status: Future Development**
-
-Native Linux support is also planned for the future.
-
-Windows remains the primary development platform while the core runtime and recompilation systems are established.
-
-Linux development will be explored as the project progresses. There is currently no Linux release or announced availability date.
+Follow those repositories for updates. Neither project has a public build or release date.
 
 ## Community & Contributing
 
@@ -208,11 +180,9 @@ Help would be especially valuable in these areas:
 
 ## What to Expect
 
-This public repository is the project's official home for information and, later, source code. Until then, expect updates on technical milestones, compatibility improvements and eventual public testing. The source will be published when the first game is ready for the public to test and play.
+This repository tracks development updates and will link to testing instructions and installation documentation when available. Source code will not be published during alpha or beta. Source publication is planned for a later stage; timing and scope will be announced separately.
 
-The planned launcher will create a local installation from game files you provide.
-
-**This project does not distribute copyrighted game files, firmware or encryption keys. Users must supply their own game files.**
+The launcher will create a local installation using game files you supply. The project does not distribute game files, firmware, or encryption keys.
 
 ## Support Me
 
@@ -221,7 +191,7 @@ I develop this project myself, in my free time alongside my other responsibiliti
 ### Donation Methods
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-donate-ff5e5b.svg?logo=ko-fi&style=for-the-badge)](https://ko-fi.com/glitxh)
-[![Patreon](https://img.shields.io/badge/Patreon-donate-f96854.svg?logo=patreon&style=for-the-badge)](https://patreon.bifrosthub.ru/)
+[![Patreon](https://img.shields.io/badge/Patreon-donate-f96854.svg?logo=patreon&style=for-the-badge)](https://patreon.glitxh.tech/)
 [![BTC](https://img.shields.io/badge/BTC-donate-f7931a.svg?logo=bitcoin&style=for-the-badge)](https://www.blockchain.com/explorer/addresses/btc/bc1qnwtms7pp8hdfqnuunvs3juwskgu7tartd532pz)
 [![ETH](https://img.shields.io/badge/ETH-donate-3c3c3d.svg?logo=ethereum&style=for-the-badge)](https://etherscan.io/address/0x48240481C69904C35EC41B4f4eBE41Af05D81975)
 [![SOL](https://img.shields.io/badge/SOL-donate-9945ff.svg?logo=solana&style=for-the-badge)](https://explorer.solana.com/address/8gLiGa61utSAyqRGy4QtoVzP6BNkL3GjQZZBpuRtY8hK)
