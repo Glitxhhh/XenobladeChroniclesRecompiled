@@ -45,15 +45,15 @@ The goal is a game that feels like it was built for PC from the start. That incl
 ## Development Progress
 
 <!-- progress:start -->
-<p align="center"><img src="assets/progress/overall.svg?v=99742ffb" alt="Overall progress estimate" width="180"></p>
+<p align="center"><img src="assets/progress/overall.svg?v=d83dec52" alt="Overall progress estimate" width="180"></p>
 
-<p align="center"><img src="assets/progress/bars.svg?v=99742ffb" alt="Progress by area" width="620"></p>
+<p align="center"><img src="assets/progress/bars.svg?v=d83dec52" alt="Progress by area" width="620"></p>
 
 
-<p align="center"><img src="assets/progress/wheel-tooling.svg?v=99742ffb" alt="Tooling and verification" width="150"> <img src="assets/progress/bars-tooling.svg?v=99742ffb" alt="Tooling and verification by area" width="520"></p>
-<p align="center"><img src="assets/progress/wheel-product.svg?v=99742ffb" alt="Launcher and installer" width="150"> <img src="assets/progress/bars-product.svg?v=99742ffb" alt="Launcher and installer by area" width="520"></p>
-<p align="center"><img src="assets/progress/wheel-extras.svg?v=99742ffb" alt="Optional extras (not needed to finish the game)" width="150"> <img src="assets/progress/bars-extras.svg?v=99742ffb" alt="Optional extras (not needed to finish the game) by area" width="520"></p>
-<p align="center"><img src="assets/progress/wheel-platforms.svg?v=99742ffb" alt="Other games, versions and platforms" width="150"> <img src="assets/progress/bars-platforms.svg?v=99742ffb" alt="Other games, versions and platforms by area" width="520"></p>
+<p align="center"><img src="assets/progress/wheel-tooling.svg?v=d83dec52" alt="Tooling and verification" width="150"> <img src="assets/progress/bars-tooling.svg?v=d83dec52" alt="Tooling and verification by area" width="520"></p>
+<p align="center"><img src="assets/progress/wheel-product.svg?v=d83dec52" alt="Launcher and installer" width="150"> <img src="assets/progress/bars-product.svg?v=d83dec52" alt="Launcher and installer by area" width="520"></p>
+<p align="center"><img src="assets/progress/wheel-extras.svg?v=d83dec52" alt="Optional extras (not needed to finish the game)" width="150"> <img src="assets/progress/bars-extras.svg?v=d83dec52" alt="Optional extras (not needed to finish the game) by area" width="520"></p>
+<p align="center"><img src="assets/progress/wheel-platforms.svg?v=d83dec52" alt="Other games, versions and platforms" width="150"> <img src="assets/progress/bars-platforms.svg?v=d83dec52" alt="Other games, versions and platforms by area" width="520"></p>
 
 <sub>Estimates by area, last updated 2026-12-30. Hand-reviewed estimates per part of the project; bars marked measured come from the code.</sub>
 <!-- progress:end -->
