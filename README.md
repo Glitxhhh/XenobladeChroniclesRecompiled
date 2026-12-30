@@ -55,7 +55,7 @@ The goal is a game that feels like it was built for PC from the start. That incl
 <p align="center"><img src="assets/progress/wheel-extras.svg?v=99742ffb" alt="Optional extras (not needed to finish the game)" width="150"> <img src="assets/progress/bars-extras.svg?v=99742ffb" alt="Optional extras (not needed to finish the game) by area" width="520"></p>
 <p align="center"><img src="assets/progress/wheel-platforms.svg?v=99742ffb" alt="Other games, versions and platforms" width="150"> <img src="assets/progress/bars-platforms.svg?v=99742ffb" alt="Other games, versions and platforms by area" width="520"></p>
 
-<sub>Estimates by area, last updated 2026-12-29. Hand-reviewed estimates per part of the project; bars marked measured come from the code.</sub>
+<sub>Estimates by area, last updated 2026-12-30. Hand-reviewed estimates per part of the project; bars marked measured come from the code.</sub>
 <!-- progress:end -->
 
 The overall estimate tracks the first game, not the whole series or a release date. Estimates can change as testing uncovers more work.
