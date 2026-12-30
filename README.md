@@ -68,16 +68,16 @@ Xenoblade Chronicles: Definitive Edition has reached the following milestones.
 - **Static ARM64 recompilation:** A pipeline that converts the game's ARM64 executable modules into native code.
 - **Native Windows runtime:** A dedicated runtime that handles the game's execution, memory management and system services.
 - **Vulkan graphics:** A native graphics implementation that processes the game's graphics commands, shaders and textures.
-- **Native system integration:** Replacements for game SDK hooks and system services, steadily reducing reliance on the transitional Suyu runtime.
+- **Native system integration:** The game's calls to Switch system services go to my own PC code. No emulator is involved while playing.
 - **Title screen:** The native build renders the title screen.
 - **Menu navigation:** Scripted controller input navigates the menus.
 - **Save loading:** The game detects and loads an existing save.
 - **In-game rendering:** The native build reaches Colony 9 and renders the scene, including terrain, character models and HUD.
-- **Faster runtime:** Guest threads now run in parallel, the graphics command-recording path is roughly twice as fast, and an opt-in asynchronous submit path overlaps game code with graphics recording. In an earlier stationary Colony 9 test, the native build ran at roughly 20–25 FPS, up from under 10 in earlier development. This is a historical comparison, not a performance target or benchmark for the whole game.
+- **Faster runtime:** Guest threads run in parallel, and graphics work overlaps game code. In my recent test runs the typical frame holds the game's 30 FPS, with occasional slow frames still to fix.
 - **GPU stream-out:** Transform feedback (the GPU stage that generates data such as foliage instances) now runs by default, which fixed the wrong world colours seen without it.
 
 - **In-game settings:** The Windows development build includes an F1 settings menu for display options, an FPS overlay, and input bindings.
-- **Cutscene playback:** Internal Windows builds can play cutscene video through the native runtime. This does not imply full movie or audio compatibility.
+- **Cutscenes, movies and sound:** Cutscene video and game audio play through the native runtime, and all of the game's movie files decode. I have not yet watched every movie in play.
 - **Local installation:** The Windows launcher backend has prepared, verified, and launched an internal installation from user-provided game files, with saves kept separate from managed game files.
 
 ### Current Development Focus
