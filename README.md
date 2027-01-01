@@ -7,18 +7,16 @@
 </p>
 
 <p align="center">
-  <img alt="Status: in development" src="https://img.shields.io/badge/status-in%20development-orange?style=flat-square">
-  <img alt="First public release targets: Windows and Linux x86-64" src="https://img.shields.io/badge/release%20targets-Windows%20%2B%20Linux%20x86--64-0078d4?style=flat-square">
-  <img alt="Release: none yet" src="https://img.shields.io/badge/release-none%20yet-lightgrey?style=flat-square">
-  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square">
+  <img alt="Status: 0.1.0 alpha" src="https://img.shields.io/badge/status-0.1.0%20alpha-orange?style=flat-square">
+  <img alt="Release targets: Windows and Linux x86-64" src="https://img.shields.io/badge/release%20targets-Windows%20%2B%20Linux%20x86--64-0078d4?style=flat-square">
+  <a href="../../releases/latest"><img alt="Download the 0.1.0 alpha" src="https://img.shields.io/badge/download-0.1.0%20alpha-2ea44f?style=flat-square"></a>
   <a href="https://discord.gg/kSXPe7VFhF"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865f2?style=flat-square&logo=discord&logoColor=white"></a>
 </p>
 
 <p align="center">
   <a href="#project-status">Status</a> ·
-  <a href="#what-native-means-for-this-project">Native PC goals</a> ·
+  <a href="#the-public-alpha">Alpha</a> ·
   <a href="#development-progress">Progress</a> ·
-  <a href="#development-screenshots--comparisons">Screenshots</a> ·
   <a href="#development-roadmap">Roadmap</a> ·
   <a href="#community--contributing">Contribute</a> ·
   <a href="#support-me">Support</a>
@@ -26,21 +24,58 @@
 
 ## Project Status
 
-**Active development · Windows alpha planned · First public release targets Windows and Linux x86-64**
+**0.1.0 public alpha · Windows first · Linux to follow**
 
-Development begins with the original Nintendo Switch version of **Xenoblade Chronicles: Definitive Edition**. The project uses static ARM64 recompilation, a native runtime, and Vulkan rendering to bring the game to PC without requiring an emulator during gameplay once the port is complete.
+Xenoblade Chronicles Recompiled is my native PC port project, starting with **Xenoblade Chronicles: Definitive Edition**. I am developing a PC runtime and Vulkan renderer from the original version, with the aim of making the game feel like it was built for PC.
 
-Windows is the primary development platform, and native Linux x86-64 support is in development. Linux ARM64 and Android are planned for later.
+Version 0.1.0 is an early alpha for Windows. **[Download it from Releases](../../releases/latest).** The download is the launcher Setup (launcher 1.0.0), which builds game version 0.1.0 Alpha. I will keep releasing fixes on top of it, and the launcher offers them as updates.
 
-**Nintendo Switch 2 Editions (NX2) are on the roadmap.** We plan to support the original Switch releases and every official Switch 2 Edition for the Xenoblade games we target. We also want to support as many game update versions as practical, with tested versions listed as they’re verified.
+| Area | Current status |
+| --- | --- |
+| Windows | Early alpha. Parts of the game have been played; not a complete playthrough. |
+| Native Linux x86-64 | In development; it cannot be installed yet. |
+| Source code | Private. |
 
-There is no public build, installer, or announced release date.
+## The Public Alpha
 
-## What “native” means for this project
+An alpha is an early test build, not a finished port. Expect bugs, crashes, performance differences and unfinished parts. Keep your own backup of anything you care about.
 
-Recompiling the game's ARM64 code is only one part of a native PC port. The game also depends on Switch services for graphics, audio, input, files, threading, and other system functions. This project is replacing those dependencies with native PC implementations. Some transitional components are still used during development. The goal for the finished port is to run without an emulator or high-level emulation (HLE) of Switch services during gameplay.
+### Requirements
 
-The goal is a game that feels like it was built for PC from the start. That includes higher rendering resolutions and frame rates, optional upscaling, and PC controls in the game's own settings menu. We're working to separate game logic and timing from rendering and display so players can choose their resolution and run at higher frame rates without changing how the game plays. Those are development goals, not features available today.
+- 64-bit Windows (I test on Windows 11).
+- A processor with AVX2. Intel processors are entirely untested, as I do not have one, so reports from them are especially useful.
+- A graphics card and driver with Vulkan 1.3. I have tested NVIDIA; AMD and Intel are largely untested, so reports from them are especially useful.
+- Your own lawfully obtained game files, the **2.0.0 update** and keys. Other game versions are not supported yet. I do not provide game files, firmware, keys or saves, and I will not help anyone obtain them.
+
+### What to expect
+
+- Setup is not code-signed, so Windows SmartScreen may warn that it does not recognise it.
+- The launcher builds the game from your own files on your PC. The first install takes a long time and needs plenty of free space; the launcher checks before it starts.
+- The game can run at 60 or 30 FPS (F1 menu). 60 is not held in heavy scenes, and game speed at 60 has only been checked in places. Choose 30 if motion looks wrong.
+- Higher resolutions, an F1 settings menu and controller support are in. I recommend playing with a controller: keyboard and mouse work but are awkward in this version. Widescreen, upscalers and mod support are goals for later.
+- Textures and models sometimes pop. The game's own anti-aliasing, blur and sharpening are on, as on the console; F1 > Graphics turns each off for a sharper image.
+- During install, Xbox and PS5 DualSense button prompts by CompC are downloaded from GameBanana to your PC ([Xbox](https://gamebanana.com/mods/694794), [DualSense](https://gamebanana.com/mods/541180)). The prompts follow the controller you press. There are no keyboard prompts yet.
+
+### Reporting during alpha testing
+
+Reporting is off unless you turn it on. The launcher asks once, and you can change your answer in Settings. If you turn it on, it sends your graphics card and driver, new graphics pipeline records and shader data types (no game files), a short summary after each play session (how long it lasted, frame rate and stutters, drawing problems and error lines), and, after a crash, the error and the end of the game log. If you take a glitch snapshot (F9), it also sends that picture of the game and how it was drawn. Bug reports and Discord linking are separate and always your choice. Turning reporting on is a big help during the alpha. The [privacy page](https://xc.glitxh.tech/privacy) has the details.
+
+Report problems through the launcher or on [Discord](https://discord.gg/kSXPe7VFhF). Say what you were doing, what happened and whether it happens again, with your hardware. Never include game files, saves, keys, personal paths or full private logs.
+
+## What "native" means for this project
+
+Recompilation is only one part of a native PC port. I am replacing the original platform-facing services for graphics, audio, input, files and threading with PC-facing equivalents.
+
+This is a recompilation, not an emulator: the game's own code is translated to PC code before you play, and no CPU emulator or just-in-time translator runs. No Switch system service is emulated. I am not claiming that every original platform dependency is gone, so here is what still stands in for the console, which emulators call high-level emulation:
+
+- The system kernel: threads, locks, events and memory calls, replaced with my own code.
+- Parts of Nintendo's SDK: files and saves, audio, video playback, time, settings, account, add-on content, controllers and rumble, replaced with my own code.
+- Graphics: the game's NVN calls are redrawn with Vulkan, and its shaders are translated for your GPU.
+- Fixed answers where a PC has no equivalent: docked mode, always in focus, no system messages, one local user and one player. Nintendo's play reports are discarded, not sent.
+
+Nintendo's SDK library from your own copy of the game is still translated and used; I plan to remove the need for it.
+
+My goal is a game that feels like it was built for PC from the start. Higher-resolution options have been demonstrated in development; higher frame rates, widescreen, optional upscaling and more PC settings remain goals. I am working toward separating game timing and rendering without changing gameplay behavior.
 
 ## Development Progress
 
@@ -56,99 +91,45 @@ The goal is a game that feels like it was built for PC from the start. That incl
 <p align="center"><img src="assets/progress/wheel-extras.svg?v=146947e6" alt="Optional extras" width="150"> <img src="assets/progress/bars-extras.svg?v=146947e6" alt="Optional extras by area" width="520"></p>
 <p align="center"><img src="assets/progress/wheel-platforms.svg?v=146947e6" alt="Other versions and platforms" width="150"> <img src="assets/progress/bars-platforms.svg?v=146947e6" alt="Other versions and platforms by area" width="520"></p>
 
-<sub>Estimates by area, last updated 2026-12-30. Hand-reviewed estimates per part of the project.</sub>
+<sub>Estimates by area, last updated 2026-12-31. Hand-reviewed estimates per part of the project.</sub>
 <!-- progress:end -->
 
-The overall estimate tracks the first game, not the whole series or a release date. Estimates can change as testing uncovers more work.
+The overall estimate tracks the first game, not the whole series or a release date. It measures what has been built. How much has been tested is shown separately, and estimates can change as testing uncovers more work.
 
-Xenoblade Chronicles: Definitive Edition has reached the following milestones.
+### What I am working on
 
-### What's Been Accomplished
-
-- **Static ARM64 recompilation:** A pipeline that converts the game's ARM64 executable modules into native code.
-- **Native Windows runtime:** A dedicated runtime that handles the game's execution, memory management and system services.
-- **Vulkan graphics:** A native graphics implementation that processes the game's graphics commands, shaders and textures.
-- **Native system integration:** The game's calls to Switch system services go to my own PC code. No emulator is involved while playing.
-- **Title screen:** The native build renders the title screen.
-- **Menu navigation:** Scripted controller input navigates the menus.
-- **Save loading:** The game detects and loads an existing save.
-- **In-game rendering:** The native build reaches Colony 9 and renders the scene, including terrain, character models and HUD.
-- **Faster runtime:** Guest threads run in parallel, and graphics work overlaps game code. In my recent test runs the typical frame holds the game's 30 FPS, with occasional slow frames still to fix.
-- **GPU stream-out:** Transform feedback (the GPU stage that generates data such as foliage instances) now runs by default, which fixed the wrong world colours seen without it.
-
-- **In-game settings:** The Windows development build includes an F1 settings menu for display options, an FPS overlay, and input bindings.
-- **Cutscenes, movies and sound:** Cutscene video and game audio play through the native runtime, and all of the game's movie files decode. I have not yet watched every movie in play.
-- **Local installation:** The Windows launcher backend has prepared, verified, and launched an internal installation from user-provided game files, with saves kept separate from managed game files.
-
-### Current Development Focus
-
-- Finish the native Vulkan renderer and improve shader compatibility and visual accuracy.
-- Improve frame pacing toward a stable 30 FPS across gameplay and cutscenes.
-- Continue replacing transitional runtime components with native implementations.
-- Validate controls, audio, saves, and progression across more areas.
-- Bring native Linux runtime and launcher support up to release readiness alongside Windows.
-
-## Development Screenshots & Comparisons
-
-> Historical development captures showing earlier rendering milestones. They do not represent final visuals or performance.
-
-These screenshots are real output from internal development builds: side-by-side comparisons of the native renderer against Suyu, and title-screen rendering progress.
-
-### Native Gameplay Progress
-
-The native build loaded an existing save and reached Colony 9. These comparisons show the Suyu reference and the native Vulkan renderer side by side, before and after the character-model fix.
-
-![Earlier Colony 9 comparison showing missing character models](https://dl.glitxh.tech/r/kMVmhvOb.png)
-
-![Later Colony 9 comparison with character models restored](https://dl.glitxh.tech/r/vDWcojnf.png)
-
-**Update:** The issue that kept character models from appearing in the native renderer is fixed. Graphics work now focuses on overall visual accuracy.
-
-### Title Screen Rendering Progress
-
-Three iterations of the title screen, including fixes for visual artifacts and a temporary color-grading regression.
-
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="https://dl.glitxh.tech/r/9dJXobVa.png" alt="Title screen rendering iteration" width="260"></td>
-    <td align="center" width="33%"><img src="https://dl.glitxh.tech/r/TfBZYg0s.png" alt="Title screen rendering iteration with the Monado" width="260"></td>
-    <td align="center" width="33%"><img src="https://dl.glitxh.tech/r/38r7rV18.png" alt="Title screen with Xenoblade Chronicles Definitive Edition logo" width="260"></td>
-  </tr>
-</table>
+- Crashes and graphical faults reported by testers.
+- Graphics accuracy, the rest of the native renderer, stutters and long-session stability.
+- Testing more of the game on AMD, Intel and NVIDIA.
+- Native Linux installation and launcher parity.
 
 ## Development Roadmap
 
-These phases overlap. They describe what needs to be ready, not a release calendar.
+These stages overlap. They describe what needs to be ready, not a release calendar.
 
-### Phase 1: Native runtime and renderer
+### 1. Native runtime and renderer
 
-**In development.** Complete the core runtime and native Vulkan renderer for the original Nintendo Switch version of **Xenoblade Chronicles: Definitive Edition**. Improve graphics accuracy, shader compatibility, audio, input, and system services.
+**In development.** The game plays on the native runtime. Renderer, performance and stability work continues.
 
-### Phase 2: Gameplay and platform readiness
+### 2. Public alpha
 
-**In development.** Improve performance and frame pacing, test more areas and gameplay scenarios, and validate saves and progression. Windows is the primary development platform. Native Linux x86-64 support is being developed in parallel for the first public release.
+**Out now for Windows** (0.1.0). Native Linux x86-64 follows once its installation and launcher are ready and tested.
 
-### Phase 3: Launcher and installation
+### 3. Beta and first full release
 
-**In development.** The launcher is designed to prepare, recompile, and install the game locally using files you provide. Validate installation, updates, and launching on Windows and Linux before public release. No game files are bundled.
+**Planned.** The first full release of **Xenoblade Chronicles: Definitive Edition** is planned for **Windows and native Linux x86-64**. The source code stays private throughout alpha and beta.
 
-### Phase 4: Testing and first public release
+### 4. Additional games and editions
 
-**Planned.** The first limited alpha is planned for Windows once the native renderer is ready for broader testing. The first general public release of **Xenoblade Chronicles: Definitive Edition** is planned for **Windows and native Linux x86-64**. The project’s source code will remain private throughout both alpha and beta. No testing or release dates have been announced.
+**Planned.** After the Definitive Edition port, I plan to support **Xenoblade Chronicles 2**, **Xenoblade Chronicles 3** and **Xenoblade Chronicles X: Definitive Edition**. The standalone release of **Xenoblade Chronicles 2: Torna ~ The Golden Country** remains under consideration.
 
-### Phase 5: Additional games and editions
+**I plan to support the Nintendo Switch 2 Edition of every Xenoblade game the project targets that has one.** For each game, the original Switch edition leads, and Switch 2 work builds on the same foundation. For Definitive Edition, Switch 2 work is on hold while I close the remaining gaps in the original version's renderer. It is not supported yet, and the two editions do not have to release together.
 
-**Planned.** After the initial Definitive Edition port, the project plans to support **Xenoblade Chronicles 2**, **Xenoblade Chronicles 3**, and **Xenoblade Chronicles X: Definitive Edition**. The standalone release of **Xenoblade Chronicles 2: Torna ~ The Golden Country** remains under consideration.
+I also want to support more game update versions over time. The initial compatibility target is version 2.0.0; final requirements will be documented with the approved candidate.
 
-**Nintendo Switch 2 Edition (NX2) support is planned for every Xenoblade game the project targets that has an official Nintendo Switch 2 Edition.** This includes Definitive Edition, 2, 3, and X: Definitive Edition.
+### Later: Linux ARM64 and Android
 
-For each game, the original Nintendo Switch edition (NX1) leads. Once its native runtime and renderer are ready, NX2 development can continue in parallel with NX1 testing and improvements. Both editions share that foundation, with additional renderer work where NX2 needs it.
-
-For **Xenoblade Chronicles: Definitive Edition**, NX2 work is on hold while we close the remaining gaps in the NX1 renderer. Once that foundation is ready, NX2 work can resume alongside ongoing NX1 development. NX2 isn’t supported yet, and the two editions do not have to release together.
-
-### Future platforms: Linux ARM64 and Android
-
-**Planned for later.** Native Linux ARM64 (AArch64) and Android are separate targets from the first desktop release. Neither is part of the initial release plan, and there is no announced release date for either target.
+**Planned for later.** These are separate targets from the first desktop release, with no announced date.
 
 ## More Xeno Projects
 
@@ -177,13 +158,7 @@ Help would be especially valuable in these areas:
 - **Recompilation and tooling:** static recompilation, binary analysis, build systems and development utilities.
 - **Testing and debugging:** finding runtime issues, investigating crashes and improving compatibility.
 
-**To get involved, join the Discord server and message me directly ([@Glitxhhh](https://github.com/Glitxhhh)).** We can talk about your experience and the areas you would like to work on, and I can invite suitable contributors to the **private source repository**, where active development takes place. The project is private for now, but it does not have to stay a one-person effort.
-
-## What to Expect
-
-This repository tracks development updates and will link to testing instructions and installation documentation when available. Source code will not be published during alpha or beta. Source publication is planned for a later stage; timing and scope will be announced separately.
-
-The launcher will create a local installation using game files you supply. The project does not distribute game files, firmware, or encryption keys.
+**To get involved, join the Discord server and message me directly ([@Glitxhhh](https://github.com/Glitxhhh)).** I can discuss your experience and the areas you would like to work on, and invite suitable contributors to the **private source repository**, where active development takes place. The project is private for now, but it does not have to stay a one-person effort.
 
 ## Support Me
 
@@ -214,35 +189,17 @@ The Ethereum address is also used on compatible networks including Base, Linea, 
 
 Donations are voluntary personal gifts to me as an individual developer. They are not payment for the project, a product or a service, and they are not a purchase of, or investment in, the project or any software. They do not give any right to early access, specific features, support, or a release date, and they do not make the project a commercial offering.
 
-## How This Project Is Developed
-
-In the interest of transparency, large language models (LLM coding assistants), including **Claude and Codex**, are involved in this project's development.
-
-These tools assist with code generation, analysis, debugging, research, and implementation of technical components.
-
-I am the project's lead developer and a working programmer. I establish the project's goals, architecture, and technical direction, direct and review the assistants' work, test the results, and make the final decisions regarding implementation.
-
-**AI assistants are development tools used under my direction, not substitutes for developer oversight or engineering decisions.**
-
 <p align="center">
   <img src="assets/icon.png" alt="Xenoblade Chronicles Recompiled icon" width="112">
 </p>
 
-## License
+## Licence and legal
 
-The original source code of Xenoblade Chronicles Recompiled is licensed under the **GNU General Public License, version 3 or any later version (GPL-3.0-or-later)**.
+This repository is the public page and download location; it does not publish the implementation source, which stays private during alpha and beta, and no licence to it is granted here. Third-party components in the download keep their own licences, listed with it.
 
-See [LICENSE](LICENSE) for the full license text.
+I do not provide game files, game assets, firmware, keys or saves. Files produced from your own game are for your own lawful use, and I do not grant rights to redistribute third-party material. The project logo and icon are not free to reuse.
 
-The license covers only this project's original source code. It does not cover:
-
-- Original game code or copyrighted assets.
-- Game dumps, updates, or downloadable content.
-- User-provided firmware, encryption keys, or save files.
-- Files generated from copyrighted game content.
-- Third-party components governed by their own licenses.
-
-For additional information, see [LICENSE-SCOPE.md](LICENSE-SCOPE.md).
+Xenoblade, Nintendo, Monolith Soft and related names belong to their owners. This project is unofficial and is not affiliated with or endorsed by them.
 
 ---
 
